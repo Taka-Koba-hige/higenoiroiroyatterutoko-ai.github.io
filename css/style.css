@@ -1,0 +1,255 @@
+:root {
+    --c-black: #1a1a1a;
+    --c-white: #f4f4f0;
+    --c-red: #ff3333;
+    --c-pink: #ff00cc;
+    --c-yellow: #ffee00;
+    --font-punk: 'Permanent Marker', cursive;
+    --font-typewriter: 'Special Elite', cursive;
+}
+
+body {
+    margin: 0;
+    background-color: var(--c-white);
+    color: var(--c-black);
+    font-family: var(--font-typewriter);
+    overflow-x: hidden;
+}
+
+/* ノイズ背景 */
+.noise-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ユーティリティ */
+.rotate-1 { transform: rotate(2deg); }
+.rotate-2 { transform: rotate(5deg); }
+.rotate-n1 { transform: rotate(-3deg); }
+.rotate-n2 { transform: rotate(-6deg); }
+
+.paper-scrap, .torn-paper {
+    background: var(--c-white);
+    padding: 1.5rem;
+    border: 3px solid var(--c-black);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.8); /* 影を濃くしてポップに */
+    /* 簡易的なギザギザ */
+    clip-path: polygon(0% 2%, 3% 0%, 97% 1%, 100% 4%, 99% 97%, 96% 100%, 2% 99%, 0% 96%);
+}
+
+.torn-paper-top {
+    clip-path: polygon(0% 10%, 5% 0%, 10% 8%, 15% 2%, 20% 9%, 25% 1%, 30% 8%, 35% 3%, 40% 9%, 45% 2%, 50% 8%, 55% 1%, 60% 9%, 65% 2%, 70% 8%, 75% 1%, 80% 9%, 85% 2%, 90% 8%, 95% 1%, 100% 10%, 100% 100%, 0% 100%);
+}
+
+.tape-link, .taped-item::before {
+    background: rgba(255, 235, 59, 0.5);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* ヘッダー周り */
+.punk-header {
+    padding: 3rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 4px solid var(--c-black);
+    gap: 2rem;
+}
+
+/* 新しいロゴスタイル：積み上げ型 */
+.ransom-title {
+    font-family: var(--font-punk);
+    line-height: 0.9;
+    margin: 0;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* 左揃えでガタガタ感を出す */
+}
+
+.ransom-title .line {
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.ransom-title .cutout {
+    display: inline-block;
+    padding: 5px 12px; /* 少し縦長に */
+    font-size: 3rem; /* 文字サイズ調整 */
+    border: 2px solid var(--c-black);
+    margin: 0 1px;
+    box-shadow: 2px 2px 0 var(--c-black);
+}
+
+/* カラーバリエーション */
+.c-black { background: var(--c-black); color: var(--c-white); }
+.c-red { background: var(--c-red); color: var(--c-black); }
+.c-pink { background: var(--c-pink); color: var(--c-black); }
+.c-yellow { background: var(--c-yellow); color: var(--c-black); }
+.c-white-bg { background: #fff; color: var(--c-black); }
+
+.tagline {
+    font-size: 1rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 1rem;
+    transform: rotate(-2deg);
+    background: var(--c-black);
+    color: var(--c-white);
+    border: none;
+}
+
+/* ナビゲーション */
+.punk-nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+.punk-nav .tape-link {
+    text-decoration: none;
+    color: var(--c-black);
+    font-weight: bold;
+    font-size: 1.4rem;
+    padding: 0.5rem 2rem;
+    font-family: var(--font-punk);
+    display: inline-block;
+    transition: transform 0.2s;
+}
+.punk-nav .tape-link:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    background: rgba(255, 0, 204, 0.4); /* ホバーでピンクのテープに */
+}
+
+/* メインコンテンツ */
+.hero-collage {
+    display: flex;
+    gap: 3rem;
+    padding: 5rem 0;
+    align-items: center;
+}
+.hero-text h2 {
+    font-family: var(--font-punk);
+    font-size: 3.5rem;
+    line-height: 0.9;
+    margin: 0 0 1rem 0;
+}
+.pinned-image {
+    position: relative;
+    transform: rotate(2deg);
+    border: 8px solid var(--c-white);
+    box-shadow: 8px 8px 0 rgba(0,0,0,1); /* 影をベタ塗りの黒に */
+}
+.pinned-image img {
+    display: block;
+    max-width: 100%;
+    filter: grayscale(100%) contrast(150%);
+}
+
+/* 安全ピン */
+.safety-pin {
+    position: absolute;
+    width: 60px;
+    height: 18px;
+    background: #dcdcdc;
+    border-radius: 20px;
+    border: 2px solid #666;
+    z-index: 10;
+}
+.pin-tl { top: -15px; left: -15px; transform: rotate(-35deg); }
+.pin-br { bottom: -15px; right: -15px; transform: rotate(-35deg); }
+
+/* 商品一覧 */
+.section-title.cutout-bar {
+    font-family: var(--font-punk);
+    font-size: 3.5rem;
+    background: var(--c-pink);
+    color: var(--c-black);
+    padding: 0.5rem 1rem;
+    margin-bottom: 4rem;
+    transform: rotate(1deg);
+    border: 3px solid var(--c-black);
+}
+
+.grid-collage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 4rem;
+}
+
+.product-card {
+    background: var(--c-white);
+    padding: 10px 10px 30px 10px;
+    border: 1px solid #ccc;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+.product-card:hover {
+    z-index: 100;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.4);
+}
+.taped-item::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 80px;
+    height: 30px;
+    transform: translateX(-50%) rotate(2deg);
+    z-index: 5;
+}
+.product-card h4 {
+    font-family: var(--font-punk);
+    font-size: 1.8rem;
+    line-height: 1;
+    margin: 10px 0;
+}
+.buy-btn {
+    background: var(--c-black);
+    color: var(--c-white);
+    border: none;
+    font-family: var(--font-punk);
+    font-size: 1.2rem;
+    padding: 5px 20px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.buy-btn:hover {
+    background: var(--c-red);
+    color: var(--c-black);
+}
+
+/* フッター */
+.punk-footer {
+    background: var(--c-black);
+    color: var(--c-white);
+    padding: 4rem 0;
+    margin-top: 6rem;
+    text-align: center;
+    font-family: var(--font-punk);
+    font-size: 1.5rem;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .ransom-title .cutout {
+        font-size: 1.8rem; /* スマホでは文字サイズを落とす */
+        padding: 2px 5px;
+    }
+    .hero-collage {
+        flex-direction: column-reverse;
+    }
+    .hero-text h2 { font-size: 2.5rem; }
+}

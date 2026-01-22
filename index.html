@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIMIC CANDY FACTORY - Punk DIY Crafts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="noise-bg"></div>
+
+    <header class="punk-header container">
+        <div class="logo-area">
+            <div class="logo-box">
+                <h1 class="ransom-title">
+                    <span class="cutout">M</span><span class="cutout">I</span><span class="cutout">M</span><span class="cutout">I</span><span class="cutout">C</span>
+                    <span class="space"></span>
+                    <span class="cutout">C</span><span class="cutout">A</span><span class="cutout">N</span><span class="cutout">D</span><span class="cutout">Y</span>
+                    <span class="space"></span>
+                    <span class="cutout">F</span><span class="cutout">A</span><span class="cutout">C</span><span class="cutout">T</span><span class="cutout">O</span><span class="cutout">R</span><span class="cutout">Y</span>
+                </h1>
+            </div>
+            <div class="tagline torn-paper">Handmade in Chaos / EST. 2025</div>
+        </div>
+        <nav class="punk-nav">
+           <ul>
+               <li><a href="#" class="tape-link">ITEMS</a></li>
+               <li><a href="#" class="tape-link">STORY</a></li>
+               <li><a href="#" class="tape-link">MAIL</a></li>
+           </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-collage">
+            <div class="hero-text paper-scrap taped-text">
+                <h2>FxxKin'<br>SWEET & BITTER.</h2>
+                <p>甘くない「キャンディ」工場へようこそ。<br>ここは既製品を拒絶するアナーキーな雑貨店。</p>
+            </div>
+            
+            <div class="pinned-image taped-corners">
+                <img src="https://placehold.co/600x400/222/fff?text=HERO+IMAGE" alt="Hero Item">
+                <div class="corner-tape tape-tl"></div>
+                <div class="corner-tape tape-tr"></div>
+                <div class="corner-tape tape-bl"></div>
+                <div class="corner-tape tape-br"></div>
+            </div>
+        </section>
+
+        <section class="product-chaos">
+             <h3 class="section-title cutout-bar">FRESH FROM FACTORY</h3>
+             <div class="grid-collage">
+                 
+                 <article class="product-card taped-item rotate-1" 
+                    data-title="POISON APPLE CHARM" 
+                    data-price="¥2,500" 
+                    data-image="https://placehold.co/600x600/e91e63/fff?text=APPLE+IMAGE" 
+                    data-desc="工場の廃棄パーツから生まれた毒リンゴのチャーム。甘い誘惑にご注意を。※チェーンは別売りです。">
+                     <div class="img-box">
+                         <img src="https://placehold.co/600x600/e91e63/fff?text=APPLE+IMAGE" alt="Product 1">
+                     </div>
+                     <div class="info paper-scrap">
+                         <h4>POISON APPLE</h4>
+                         <p class="price">¥2,500</p>
+                         <button class="buy-btn tape-link">DETAILS</button>
+                     </div>
+                 </article>
+                 
+                 <article class="product-card taped-item rotate-n2" style="margin-top: 40px;"
+                    data-title="EYEBALL TOTE BAG" 
+                    data-price="¥5,500" 
+                    data-image="https://placehold.co/600x600/ffeb3b/000?text=EYE+IMAGE" 
+                    data-desc="誰かに見られている気がする？それはこのトートバッグのせいです。丈夫なキャンバス地を使用。">
+                    <div class="img-box">
+                        <img src="https://placehold.co/600x600/ffeb3b/000?text=EYE+IMAGE" alt="Product 2">
+                    </div>
+                    <div class="info paper-scrap c-pink">
+                        <h4>EYEBALL BAG</h4>
+                        <p class="price">¥5,500</p>
+                        <button class="buy-btn tape-link">DETAILS</button>
+                    </div>
+                </article>
+
+                <article class="product-card taped-item rotate-2"
+                    data-title="SKULL CANDY KEYRING" 
+                    data-price="¥1,800" 
+                    data-image="https://placehold.co/600x600/000/fff?text=SKULL+IMAGE" 
+                    data-desc="死ぬほど甘いスカルキャンディ。食べられませんが、鍵束につけると魔除けになります。">
+                    <div class="img-box">
+                        <img src="https://placehold.co/600x600/000/fff?text=SKULL+IMAGE" alt="Product 3">
+                    </div>
+                    <div class="info paper-scrap">
+                        <h4>SKULL KEYRING</h4>
+                        <p class="price">¥1,800</p>
+                        <button class="buy-btn tape-link">DETAILS</button>
+                    </div>
+                </article>
+
+             </div>
+        </section>
+    </main>
+
+    <footer class="punk-footer torn-paper-top">
+        <div class="container">
+            <p>&copy; 2025 MIMIC CANDY FACTORY.</p>
+        </div>
+    </footer>
+
+    <div id="item-modal" class="modal-overlay">
+        <div class="modal-content paper-scrap">
+            <button id="close-modal" class="close-btn">×</button>
+            <div class="modal-body">
+                <div class="modal-img-box">
+                    <img src="" alt="" id="modal-img">
+                </div>
+                <div class="modal-text-box">
+                    <h3 id="modal-title">TITLE</h3>
+                    <p id="modal-price">PRICE</p>
+                    <p id="modal-desc">DESCRIPTION</p>
+                    <a href="#" class="buy-btn tape-link modal-action">BUY NOW</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

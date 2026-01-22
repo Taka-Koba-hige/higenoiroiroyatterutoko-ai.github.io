@@ -1,0 +1,254 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   1. Base Settings & Variables
+   ========================================================================== */
+:root {
+    --c-black: #1a1a1a;
+    --c-white: #f4f4f0;      /* 紙の白 */
+    --c-cardboard: #dcb386;  /* 段ボール色 */
+    --c-red: #d92525;
+    --c-pink: #ff00cc;
+    --c-yellow: #ffee00;
+
+    --font-punk: 'Permanent Marker', cursive;
+    --font-typewriter: 'Special Elite', cursive;
+    
+    --font-serif: 'Times New Roman', Times, serif;
+    --font-sans: 'Arial Black', 'Helvetica Neue', sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--c-black);
+    font-family: var(--font-typewriter);
+    overflow-x: hidden;
+    background-color: var(--c-cardboard);
+    background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 2px, transparent 2px, transparent 4px);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.noise-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9000;
+    opacity: 0.15; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   2. Utilities & Decorations
+   ========================================================================== */
+.rotate-1 { transform: rotate(2deg); }
+.rotate-2 { transform: rotate(5deg); }
+.rotate-n1 { transform: rotate(-3deg); }
+.rotate-n2 { transform: rotate(-6deg); }
+
+.paper-scrap, .torn-paper {
+    background: var(--c-white);
+    padding: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.5);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    clip-path: polygon(0% 2%, 3% 0%, 97% 1%, 100% 4%, 99% 97%, 96% 100%, 2% 99%, 0% 96%);
+}
+
+.torn-paper-top {
+    clip-path: polygon(0% 10%, 5% 0%, 10% 8%, 15% 2%, 20% 9%, 25% 1%, 30% 8%, 35% 3%, 40% 9%, 45% 2%, 50% 8%, 55% 1%, 60% 9%, 65% 2%, 70% 8%, 75% 1%, 80% 9%, 85% 2%, 90% 8%, 95% 1%, 100% 10%, 100% 100%, 0% 100%);
+}
+
+.tape-link, .taped-item::before {
+    background: rgba(255, 235, 59, 0.6);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   3. Header & Logo
+   ========================================================================== */
+.punk-header {
+    padding: 3rem 0; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; border-bottom: 4px solid var(--c-black); gap: 2rem;
+}
+
+.logo-area { text-align: center; margin-bottom: 1rem; }
+
+.logo-box {
+    display: inline-block; background: var(--c-yellow); padding: 15px 25px;/*ロゴのボックスの色*/
+    transform: rotate(-3deg); box-shadow: 5px 5px 0 rgba(0,0,0,0.3);
+    border-radius: 2px; position: relative; z-index: 10;
+}
+
+.ransom-title {
+    margin: 0; line-height: 1; display: flex; flex-direction: row; flex-wrap: wrap;
+    justify-content: center; align-items: center; gap: 4px; filter: contrast(120%) brightness(95%);
+}
+
+.ransom-title .space { width: 20px; display: inline-block; }
+
+.ransom-title .cutout {
+    display: inline-block; padding: 2px 6px; font-size: 2.5rem; color: var(--c-red); background: var(--c-white);
+    border: 1px solid rgba(0,0,0,0.8); box-shadow: 2px 2px 0 rgba(0,0,0,0.5); font-family: inherit; font-weight: normal; margin: 2px 0;
+}/*ロゴ内フォントの色変更　黒→ピンク→赤*/
+.ransom-title .cutout:nth-child(odd) { font-family: var(--font-serif); font-weight: bold; font-size: 0.9em; padding: 4px 5px; border-width: 2px; }
+.ransom-title .cutout:nth-child(even) { font-family: var(--font-sans); font-weight: 900; text-transform: uppercase; padding: 2px 8px; }
+.ransom-title .cutout:nth-child(3n) { font-family: var(--font-mono); text-transform: lowercase; background-color: #ddd; border-style: dashed; }
+.ransom-title .cutout:nth-child(4n) { font-family: var(--font-punk); transform: scale(1.1) rotate(5deg); box-shadow: 3px 3px 0 rgba(0,0,0,0.8); z-index: 2; }
+
+.tagline {
+    font-size: 1rem; font-weight: bold; display: inline-block; background: var(--c-black); color: var(--c-white);
+    transform: rotate(1deg); position: relative; z-index: 1; margin-top: -10px; margin-left: 500px; padding: 5px 10px;
+}
+
+.punk-nav ul { list-style: none; padding: 0; display: flex; gap: 1.5rem; }
+.punk-nav .tape-link {
+    text-decoration: none; color: var(--c-black); font-weight: bold; font-size: 1.4rem; padding: 0.5rem 2rem;
+    font-family: var(--font-punk); display: inline-block; transition: transform 0.2s;
+}
+.punk-nav .tape-link:hover { transform: scale(1.1) rotate(0deg) !important; background: rgba(255, 0, 204, 0.4); }
+
+/* ==========================================================================
+   4. Hero Section & Tape Decorations
+   ========================================================================== */
+.hero-collage { display: flex; gap: 3rem; padding: 5rem 0; align-items: center; }
+.hero-text h2 { font-family: var(--font-punk); font-size: 3.5rem; line-height: 0.9; margin: 0 0 1rem 0; }
+
+/* ヒーローテキストのテープ (擬似要素) */
+.taped-text { position: relative; }
+.taped-text::before, .taped-text::after {
+    content: ''; position: absolute; background: rgba(255, 235, 59, 0.6);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.05); width: 60px; height: 20px; z-index: 10;
+}
+.taped-text::before { top: -10px; left: -15px; transform: rotate(-30deg); }
+.taped-text::after { bottom: -10px; right: -15px; transform: rotate(-30deg); }
+
+/* ヒーロー画像 (テープ留め) */
+.pinned-image.taped-corners {
+    position: relative; width: 100%; max-width: 600px; height: auto;
+    background: var(--c-white); padding: 15px; box-sizing: border-box;
+    transform: rotate(2deg); box-shadow: 8px 8px 10px rgba(0,0,0,0.5);
+    overflow: visible; /* テープがはみ出るように */
+}
+.pinned-image img {
+    display: block; width: 100%; height: 400px; object-fit: cover;
+    filter: grayscale(100%) contrast(150%); border: 1px solid #ccc;
+}
+
+/* テープの共通スタイル */
+.corner-tape {
+    position: absolute; width: 70px; height: 25px; background: rgba(255, 235, 59, 0.6);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.05); z-index: 20;
+}
+/* テープの位置と角度 */
+.tape-tl { top: -15px; left: -20px; transform: rotate(-45deg); }
+.tape-tr { top: -15px; right: -20px; transform: rotate(45deg); }
+.tape-bl { bottom: -15px; left: -20px; transform: rotate(45deg); }
+.tape-br { bottom: -15px; right: -20px; transform: rotate(-45deg); }
+
+/* ==========================================================================
+   5. Product Section
+   ========================================================================== */
+/* ★修正：FRESH FROM FACTORY の見出しスタイル */
+.section-title.cutout-bar {
+    /* フォント：手書きをやめて、太いゴシック体（雑誌見出し風）に統一 */
+    font-family: var(--font-sans);
+    font-weight: 900; /* 極太 */
+    font-size: 2.5rem; /* サイズ調整 */
+    letter-spacing: 2px; /* 文字間を少し開ける */
+    text-transform: uppercase; /* 大文字 */
+    
+    /* 色：ピンク背景 × 黒文字 */
+    background: var(--c-pink);
+    color: var(--c-black);
+    
+    /* 形状：タイトルロゴと同じボックススタイル */
+    display: inline-block;
+    padding: 10px 30px; /* 内側の余白 */
+    border: none; /* 枠線を消して影だけで表現 */
+    box-shadow: 6px 6px 0 rgba(0,0,0,1); /* くっきりした黒い影 */
+    border-radius: 2px; /* ほんの少し角を丸める */
+    
+    /* 傾斜：ロゴに合わせて少し左に傾ける */
+    transform: rotate(-2deg);
+    
+    margin-bottom: 4rem;
+}
+.grid-collage { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4rem; }
+
+.product-card {
+    background: var(--c-white); padding: 15px; padding-bottom: 20px;
+    border: 1px solid #ccc; box-shadow: 5px 5px 10px rgba(0,0,0,0.4);
+    transition: transform 0.2s; display: flex; flex-direction: column; height: 100%; cursor: pointer;
+}
+.product-card:hover { z-index: 100; box-shadow: 10px 10px 20px rgba(0,0,0,0.5); }
+
+.product-card .img-box { width: 100%; height: 300px; overflow: hidden; border-bottom: 1px solid var(--c-black); }
+.product-card .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.taped-item::before {
+    content: ''; position: absolute; top: -15px; left: 50%; width: 80px; height: 30px;
+    transform: translateX(-50%) rotate(2deg); z-index: 5;
+}
+.product-card .info { padding-top: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+.product-card h4 { font-family: var(--font-punk); font-size: 1.8rem; line-height: 1; margin: 0 0 10px 0; }
+.buy-btn {
+    background: var(--c-black); color: var(--c-white); border: none; font-family: var(--font-punk);
+    font-size: 1.2rem; padding: 5px 20px; cursor: pointer; margin-top: auto; align-self: flex-start;
+}
+.buy-btn:hover { background: var(--c-red); color: var(--c-black); }
+.c-black { background: var(--c-black); color: var(--c-white); }
+.c-pink { background: var(--c-pink); color: var(--c-black); }
+
+/* ==========================================================================
+   6. Modal (Popup) Styles
+   ========================================================================== */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); z-index: 10000;
+    display: none; justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.3s;
+}
+.modal-overlay.active { display: flex; opacity: 1; }
+
+.modal-content {
+    position: relative; width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto;
+    background: var(--c-white); padding: 30px; box-shadow: 10px 10px 0 rgba(0,0,0,1);
+    transform: rotate(-1deg);
+}
+.close-btn {
+    position: absolute; top: 10px; right: 15px; font-size: 2rem; background: none; border: none;
+    font-family: var(--font-punk); cursor: pointer; color: var(--c-black); z-index: 10;
+}
+.close-btn:hover { color: var(--c-red); transform: scale(1.2); }
+
+.modal-body { display: flex; flex-wrap: wrap; gap: 2rem; }
+.modal-img-box { flex: 1 1 300px; }
+.modal-img-box img { width: 100%; height: auto; border: 2px solid var(--c-black); box-shadow: 5px 5px 0 rgba(0,0,0,0.2); }
+.modal-text-box { flex: 1 1 300px; display: flex; flex-direction: column; justify-content: center; }
+#modal-title { font-family: var(--font-punk); font-size: 2rem; margin: 0 0 10px 0; border-bottom: 2px dashed var(--c-black); }
+#modal-price { font-family: var(--font-typewriter); font-size: 1.5rem; font-weight: bold; color: var(--c-red); margin-bottom: 20px; }
+#modal-desc { font-family: var(--font-typewriter); line-height: 1.6; margin-bottom: 30px; white-space: pre-wrap; }
+
+.punk-footer { background: var(--c-black); color: var(--c-white); padding: 4rem 0; margin-top: 6rem; text-align: center; font-family: var(--font-punk); font-size: 1.5rem; }
+
+/* ==========================================================================
+   7. Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+    .logo-box { padding: 10px 15px; transform: rotate(-2deg); width: 90%; box-sizing: border-box; }
+    .ransom-title .cutout { font-size: 1.8rem; }
+    .ransom-title .space { width: 10px; }
+    
+    .tagline { margin-left: 0; margin-top: -5px; display: block; width: fit-content; margin-right: auto; margin-left: auto; }
+    
+    .hero-collage { flex-direction: column-reverse; }
+    .pinned-image img { height: 250px; }
+    
+    .modal-content { padding: 20px; width: 95%; }
+    .modal-body { flex-direction: column; }
+    #modal-title { font-size: 1.5rem; }
+}
